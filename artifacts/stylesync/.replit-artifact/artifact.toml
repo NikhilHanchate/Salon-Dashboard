@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "StyleSync Dashboard"
+version = "1.0.0"
+id = "artifacts/stylesync"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18855
+
+[services.development]
+run = "pnpm --filter @workspace/stylesync run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/stylesync", "run", "build" ]
+publicDir = "artifacts/stylesync/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18855"
+BASE_PATH = "/"
