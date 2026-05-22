@@ -107,6 +107,58 @@ router.post("/auth/register", async (req, res) => {
   }
 });
 
+router.post("/auth/register/user", async (req, res) => {
+  const { email, password, name, phone } = req.body as {
+    email: string;
+    password: string;
+    name: string;
+    phone?: string;
+  };
+
+  if (!email || !password || !name) {
+    res.status(400).json({ error: "Name, email and password are required" });
+    return;
+  }
+
+  try {
+    const [existing] = await db.select().from(usersTable).where(eq(usersTable.email, email.toLowerCase()));
+    if (existing) {
+      res.status(400).json({ error: "Email already registered" });
+      return;
+    }
+
+    const passwordHash = await bcrypt.hash(password, 10);
+
+    const [user] = await db
+      .insert(usersTable)
+      .values({
+        email: email.toLowerCase(),
+        passwordHash,
+        name,
+        role: "user",
+        phone: phone ?? null,
+      })
+      .returning();
+
+    (req.session as any).userId = user.id;
+    (req.session as any).userRole = user.role;
+
+    res.status(201).json({
+      user: {
+        id: user.id,
+        email: user.email,
+        name: user.name,
+        role: user.role,
+        phone: user.phone,
+        createdAt: user.createdAt,
+      },
+    });
+  } catch (err) {
+    req.log.error({ err }, "Register user error");
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
 router.get("/auth/me", async (req, res) => {
   const userId = (req.session as any)?.userId;
   if (!userId) {

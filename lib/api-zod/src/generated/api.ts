@@ -30,7 +30,7 @@ export const LoginResponse = zod.object({
   "id": zod.number(),
   "email": zod.string(),
   "name": zod.string(),
-  "role": zod.enum(['admin', 'salon_owner']),
+  "role": zod.enum(['admin', 'salon_owner', 'user']),
   "phone": zod.string().nullish(),
   "createdAt": zod.coerce.date()
 })
@@ -55,13 +55,28 @@ export const RegisterSalonOwnerBody = zod.object({
 
 
 /**
+ * @summary Register a new regular user account
+ */
+export const registerUserBodyPasswordMin = 6;
+
+
+
+export const RegisterUserBody = zod.object({
+  "email": zod.string().email(),
+  "password": zod.string().min(registerUserBodyPasswordMin),
+  "name": zod.string(),
+  "phone": zod.string().optional()
+})
+
+
+/**
  * @summary Get current authenticated user
  */
 export const GetMeResponse = zod.object({
   "id": zod.number(),
   "email": zod.string(),
   "name": zod.string(),
-  "role": zod.enum(['admin', 'salon_owner']),
+  "role": zod.enum(['admin', 'salon_owner', 'user']),
   "phone": zod.string().nullish(),
   "createdAt": zod.coerce.date()
 })
@@ -403,7 +418,7 @@ export const ListUsersResponseItem = zod.object({
   "id": zod.number(),
   "email": zod.string(),
   "name": zod.string(),
-  "role": zod.enum(['admin', 'salon_owner']),
+  "role": zod.enum(['admin', 'salon_owner', 'user']),
   "phone": zod.string().nullish(),
   "createdAt": zod.coerce.date()
 })

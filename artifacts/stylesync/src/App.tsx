@@ -10,6 +10,7 @@ import { DashboardLayout } from "@/components/layout/dashboard-layout";
 
 import Login from "@/pages/login";
 import Register from "@/pages/register";
+import UserDashboard from "@/pages/user/dashboard";
 import SalonDashboard from "@/pages/salon/dashboard";
 import SalonServices from "@/pages/salon/services";
 import AdminDashboard from "@/pages/admin/dashboard";
@@ -28,8 +29,10 @@ function RootRedirect() {
         setLocation("/login");
       } else if (user.role === "admin") {
         setLocation("/admin-dashboard");
-      } else {
+      } else if (user.role === "salon_owner") {
         setLocation("/salon-dashboard");
+      } else {
+        setLocation("/user-dashboard");
       }
     }
   }, [user, isLoading, setLocation]);
@@ -43,7 +46,13 @@ function Router() {
       <Route path="/" component={RootRedirect} />
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
-      
+
+      <Route path="/user-dashboard">
+        <ProtectedRoute allowedRoles={["user"]}>
+          <UserDashboard />
+        </ProtectedRoute>
+      </Route>
+
       <Route path="/salon-dashboard">
         <ProtectedRoute allowedRoles={["salon_owner"]}>
           <DashboardLayout><SalonDashboard /></DashboardLayout>
@@ -54,7 +63,7 @@ function Router() {
           <DashboardLayout><SalonServices /></DashboardLayout>
         </ProtectedRoute>
       </Route>
-      
+
       <Route path="/admin-dashboard">
         <ProtectedRoute allowedRoles={["admin"]}>
           <DashboardLayout><AdminDashboard /></DashboardLayout>
@@ -70,7 +79,7 @@ function Router() {
           <DashboardLayout><AdminUsers /></DashboardLayout>
         </ProtectedRoute>
       </Route>
-      
+
       <Route component={NotFound} />
     </Switch>
   );

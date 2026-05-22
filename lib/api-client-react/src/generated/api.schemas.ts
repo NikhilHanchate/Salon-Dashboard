@@ -24,12 +24,21 @@ export interface RegisterInput {
   address?: string;
 }
 
+export interface RegisterUserInput {
+  email: string;
+  /** @minLength 6 */
+  password: string;
+  name: string;
+  phone?: string;
+}
+
 export type UserRole = typeof UserRole[keyof typeof UserRole];
 
 
 export const UserRole = {
   admin: 'admin',
   salon_owner: 'salon_owner',
+  user: 'user',
 } as const;
 
 export interface User {

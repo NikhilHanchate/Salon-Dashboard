@@ -45,7 +45,7 @@ export function ProtectedRoute({
   allowedRoles,
 }: {
   children: ReactNode;
-  allowedRoles?: ("admin" | "salon_owner")[];
+  allowedRoles?: ("admin" | "salon_owner" | "user")[];
 }) {
   const { user, isLoading, isAuthenticated } = useAuth();
   const [, setLocation] = useLocation();

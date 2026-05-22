@@ -19,6 +19,7 @@ export * from './listBookingsStatus';
 export * from './listServicesParams';
 export * from './loginInput';
 export * from './registerInput';
+export * from './registerUserInput';
 export * from './salon';
 export * from './salonInput';
 export * from './salonOwnerDashboard';

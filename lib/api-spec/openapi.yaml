@@ -77,6 +77,27 @@ paths:
         "400":
           description: Validation error or email already exists
 
+  /auth/register/user:
+    post:
+      operationId: registerUser
+      tags: [auth]
+      summary: Register a new regular user account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterUserInput"
+      responses:
+        "201":
+          description: Registration successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "400":
+          description: Validation error or email already exists
+
   /auth/me:
     get:
       operationId: getMe
@@ -418,6 +439,21 @@ components:
         address:
           type: string
 
+    RegisterUserInput:
+      type: object
+      required: [email, password, name]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 6
+        name:
+          type: string
+        phone:
+          type: string
+
     AuthResponse:
       type: object
       required: [user]
@@ -437,7 +473,7 @@ components:
           type: string
         role:
           type: string
-          enum: [admin, salon_owner]
+          enum: [admin, salon_owner, user]
         phone:
           type: ["string", "null"]
         createdAt:
