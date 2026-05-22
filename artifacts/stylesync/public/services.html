@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | StyleSync</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-cut"></i>
+                <span>StyleSync</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="salons.html">Salons</a>
+                <a href="services.html" class="active">Services</a>
+                <a href="bookings.html">Bookings</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <a href="login.html" class="btn-outline">Login</a>
+                <a href="signup.html" class="btn-primary">Sign Up</a>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Home</a>
+        <a href="salons.html">Salons</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="bookings.html">Bookings</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <div class="mobile-auth">
+            <a href="login.html" class="btn-outline">Login</a>
+            <a href="signup.html" class="btn-primary">Sign Up</a>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Grooming Services</h1>
+            <p>Premium services tailored for the modern gentleman</p>
+        </div>
+    </section>
+
+    <!-- Services Categories -->
+    <section class="services-categories">
+        <div class="container">
+            <div class="category-tabs" id="categoryTabs">
+                <button class="category-tab active" data-category="all">All Services</button>
+                <button class="category-tab" data-category="hair">Hair Services</button>
+                <button class="category-tab" data-category="beard">Beard Services</button>
+                <button class="category-tab" data-category="face">Face & Skin</button>
+                <button class="category-tab" data-category="body">Body Care</button>
+                <button class="category-tab" data-category="package">Packages</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="services-details">
+        <div class="container">
+            <div class="services-list" id="servicesList">
+                <!-- Services will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalServiceName">Service Name</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="service-info">
+                    <div class="service-price" id="modalServicePrice">₹0</div>
+                    <div class="service-duration" id="modalServiceDuration">0 min</div>
+                </div>
+                <p id="modalServiceDescription">Service description will appear here.</p>
+                
+                <div class="booking-form">
+                    <h4>Book This Service</h4>
+                    <div class="form-group">
+                        <label for="bookingSalon">Select Salon</label>
+                        <select id="bookingSalon">
+                            <option value="">Choose a salon</option>
+                            <option value="1">Lucky Unisex Salon</option>
+                            <option value="2">Lucky Men's Parlour</option>
+                            <option value="3">Modern Salon and Spa</option>
+                            <option value="4">X-Centric Hair Studio</option>
+                            <option value="5">Black Diamond Salon</option>
+                            <option value="6">New Decent Hair Salon</option>
+                            <option value="7">Sanju Gents Parlour</option>
+                            <option value="8">Stylofista Unisex Salon</option>
+                            <option value="9">Latest Men's Parlour</option>
+                            <option value="10">Facelook Men's Parlour</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingDate">Select Date</label>
+                        <input type="date" id="bookingDate" min="">
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingTime">Select Time</label>
+                        <select id="bookingTime">
+                            <option value="">Choose a time slot</option>
+                            <option value="09:00">9:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="13:00">1:00 PM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="15:00">3:00 PM</option>
+                            <option value="16:00">4:00 PM</option>
+                            <option value="17:00">5:00 PM</option>
+                            <option value="18:00">6:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline" id="modalCancel">Cancel</button>
+                <button class="btn-primary" id="modalBook">Book Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-cut"></i>
+                        <span>StyleSync</span>
+                    </a>
+                    <p>Premium men's salon booking platform. Experience convenience, quality, and style.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="about.html">About Us</a>
+                    <a href="careers.html">Careers</a>
+                    <a href="press.html">Press</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="help.html">Help Center</a>
+                    <a href="contact.html">Contact Us</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </div>
+                <div class="footer-col">
+                    <h4>For Salons</h4>
+                    <a href="salon-signup.html">List Your Salon</a>
+                    <a href="salon-dashboard.html">Salon Dashboard</a>
+                    <a href="resources.html">Resources</a>
+                    <a href="partnerships.html">Partnerships</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 StyleSync. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="sitemap.html">Sitemap</a>
+                    <a href="cookies.html">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/services.js"></script>
+</body>
+</html>

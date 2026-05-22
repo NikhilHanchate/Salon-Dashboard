@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | StyleSync</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-cut"></i>
+                <span>StyleSync</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="salons.html">Salons</a>
+                <a href="services.html">Services</a>
+                <a href="bookings.html">Bookings</a>
+                <a href="about.html">About</a>
+                <a href="contact.html" class="active">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <a href="login.html" class="btn-outline">Login</a>
+                <a href="signup.html" class="btn-primary">Sign Up</a>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Home</a>
+        <a href="salons.html">Salons</a>
+        <a href="services.html">Services</a>
+        <a href="bookings.html">Bookings</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Contact</a>
+        <div class="mobile-auth">
+            <a href="login.html" class="btn-outline">Login</a>
+            <a href="signup.html" class="btn-primary">Sign Up</a>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p>We're here to help with any questions or concerns</p>
+        </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="contact-content">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Form -->
+                <div class="contact-form-container">
+                    <h2>Send us a Message</h2>
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="booking">Booking Assistance</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="billing">Billing Inquiry</option>
+                                <option value="partnership">Partnership Inquiry</option>
+                                <option value="feedback">Feedback & Suggestions</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <h2>Get in Touch</h2>
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="info-content">
+                                <h3>Visit Our Office</h3>
+                                <p>123 Business Avenue<br>Suite 100<br>New York, NY 10001</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="info-content">
+                                <h3>Call Us</h3>
+                                <p>+1 (555) 123-4567<br>Mon-Fri: 9AM-6PM EST</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="info-content">
+                                <h3>Email Us</h3>
+                                <p>support@stylesync.com<br>partners@stylesync.com</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <div class="info-content">
+                                <h3>Live Support</h3>
+                                <p>Available 24/7 for urgent matters<br>Click the chat icon below</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Preview -->
+                    <div class="faq-preview">
+                        <h3>Frequently Asked Questions</h3>
+                        <div class="faq-item">
+                            <button class="faq-question">How do I cancel a booking?</button>
+                            <div class="faq-answer">
+                                <p>You can cancel bookings from your account dashboard up to 24 hours before the appointment. Late cancellations may incur fees.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">What payment methods do you accept?</button>
+                            <div class="faq-answer">
+                                <p>We accept all major credit cards, PayPal, and Apple Pay. Some salons may also accept cash payments on-site.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">How do I become a partner salon?</button>
+                            <div class="faq-answer">
+                                <p>Visit our "For Salons" page or email partners@stylesync.com with your salon details and we'll guide you through the process.</p>
+                            </div>
+                        </div>
+                        <a href="help.html" class="btn-outline">View All FAQs</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <h2 class="section-title">Find Us</h2>
+            <div class="map-placeholder">
+                <div class="map-content">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Interactive Map</h3>
+                    <p>In a real application, this would display an interactive Google Map showing our location.</p>
+                    <button class="btn-outline" onclick="alert('Map would open in a real application')">
+                        <i class="fas fa-directions"></i> Get Directions
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-cut"></i>
+                        <span>StyleSync</span>
+                    </a>
+                    <p>Premium men's salon booking platform. Experience convenience, quality, and style.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="about.html">About Us</a>
+                    <a href="careers.html">Careers</a>
+                    <a href="press.html">Press</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="help.html">Help Center</a>
+                    <a href="contact.html">Contact Us</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </div>
+                <div class="footer-col">
+                    <h4>For Salons</h4>
+                    <a href="salon-signup.html">List Your Salon</a>
+                    <a href="salon-dashboard.html">Salon Dashboard</a>
+                    <a href="resources.html">Resources</a>
+                    <a href="partnerships.html">Partnerships</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 StyleSync. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="sitemap.html">Sitemap</a>
+                    <a href="cookies.html">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <button class="chat-toggle" id="chatToggle">
+            <i class="fas fa-comments"></i>
+        </button>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <h4>Live Support</h4>
+                <button class="chat-close" id="chatClose">&times;</button>
+            </div>
+            <div class="chat-body">
+                <div class="chat-message bot">
+                    <p>Hello! How can I help you today?</p>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" placeholder="Type your message..." id="chatInput">
+                <button class="chat-send" id="chatSend">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Contact form submission
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    // Get form data
+                    const formData = {
+                        name: document.getElementById('name').value,
+                        email: document.getElementById('email').value,
+                        phone: document.getElementById('phone').value,
+                        subject: document.getElementById('subject').value,
+                        message: document.getElementById('message').value
+                    };
+                    
+                    // In a real app, this would send to a backend
+                    console.log('Form submitted:', formData);
+                    
+                    // Show success message
+                    alert('Thank you for your message! We\'ll get back to you within 24 hours.');
+                    
+                    // Reset form
+                    contactForm.reset();
+                });
+            }
+            
+            // FAQ toggle
+            document.querySelectorAll('.faq-question').forEach(question => {
+                question.addEventListener('click', () => {
+                    const answer = question.nextElementSibling;
+                    const isOpen = answer.style.display === 'block';
+                    
+                    // Close all other answers
+                    document.querySelectorAll('.faq-answer').forEach(ans => {
+                        ans.style.display = 'none';
+                    });
+                    
+                    // Toggle current answer
+                    answer.style.display = isOpen ? 'none' : 'block';
+                });
+            });
+            
+            // Chat widget
+            const chatToggle = document.getElementById('chatToggle');
+            const chatWindow = document.getElementById('chatWindow');
+            const chatClose = document.getElementById('chatClose');
+            const chatInput = document.getElementById('chatInput');
+            const chatSend = document.getElementById('chatSend');
+            
+            if (chatToggle && chatWindow) {
+                chatToggle.addEventListener('click', () => {
+                    chatWindow.style.display = chatWindow.style.display === 'block' ? 'none' : 'block';
+                });
+                
+                chatClose.addEventListener('click', () => {
+                    chatWindow.style.display = 'none';
+                });
+                
+                chatSend.addEventListener('click', sendChatMessage);
+                chatInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') sendChatMessage();
+                });
+            }
+            
+            function sendChatMessage() {
+                const message = chatInput.value.trim();
+                if (!message) return;
+                
+                // Add user message
+                const userMessage = document.createElement('div');
+                userMessage.className = 'chat-message user';
+                userMessage.innerHTML = `<p>${message}</p>`;
+                document.querySelector('.chat-body').appendChild(userMessage);
+                
+                // Clear input
+                chatInput.value = '';
+                
+                // Simulate bot response
+                setTimeout(() => {
+                    const responses = [
+                        "Thanks for your message! Our support team will get back to you shortly.",
+                        "I understand. Let me check that for you.",
+                        "That's a great question! Let me find the right information for you.",
+                        "I'll help you with that. Can you provide more details?"
+                    ];
+                    
+                    const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                    
+                    const botMessage = document.createElement('div');
+                    botMessage.className = 'chat-message bot';
+                    botMessage.innerHTML = `<p>${randomResponse}</p>`;
+                    document.querySelector('.chat-body').appendChild(botMessage);
+                    
+                    // Scroll to bottom
+                    document.querySelector('.chat-body').scrollTop = document.querySelector('.chat-body').scrollHeight;
+                }, 1000);
+            }
+            
+            // Add CSS for contact page
+            const style = document.createElement('style');
+            style.textContent = `
+                .page-header {
+                    padding: 4rem 0;
+                    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+                    color: white;
+                    text-align: center;
+                }
+                
+                .page-header h1 {
+                    color: white;
+                    margin-bottom: 1rem;
+                }
+                
+                .page-header p {
+                    color: rgba(255, 255, 255, 0.9);
+                    font-size: 1.2rem;
+                }
+                
+                .contact-content {
+                    padding: 5rem 0;
+                    background-color: white;
+                }
+                
+                .contact-grid {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 4rem;
+                }
+                
+                .contact-form-container h2,
+                .contact-info h2 {
+                    color: var(--primary-color);
+                    margin-bottom: 2rem;
+                }
+                
+                .contact-form {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 1.5rem;
+                }
+                
+                .form-group label {
+                    display: block;
+                    margin-bottom: 0.5rem;
+                    font-weight: 500;
+                    color: var(--gray-700);
+                }
+                
+                .form-group input,
+                .form-group select,
+                .form-group textarea {
+                    width: 100%;
+                    padding: 12px 15px;
+                    border: 2px solid var(--gray-300);
+                    border-radius: var(--radius);
+                    font-size: 1rem;
+                    transition: var(--transition);
+                }
+                
+                .form-group input:focus,
+                .form-group select:focus,
+                .form-group textarea:focus {
+                    outline: none;
+                    border-color: var(--primary-color);
+                    box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+                }
+                
+                .contact-form button {
+                    align-self: flex-start;
+                }
+                
+                .info-cards {
+                    display: grid;
+                    grid-template-columns: 1fr;
+                    gap: 1.5rem;
+                    margin-bottom: 3rem;
+                }
+                
+                .info-card {
+                    display: flex;
+                    gap: 1rem;
+                    align-items: flex-start;
+                    padding: 1.5rem;
+                    background-color: var(--gray-100);
+                    border-radius: var(--radius);
+                    transition: var(--transition);
+                }
+                
+                .info-card:hover {
+                    transform: translateY(-3px);
+                    box-shadow: var(--shadow);
+                }
+                
+                .info-icon {
+                    width: 50px;
+                    height: 50px;
+                    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+                }
+                
+                .info-icon i {
+                    font-size: 1.2rem;
+                    color: white;
+                }
+                
+                .info-content h3 {
+                    color: var(--primary-color);
+                    margin-bottom: 0.5rem;
+                    font-size: 1.1rem;
+                }
+                
+                .info-content p {
+                    color: var(--gray-600);
+                    margin: 0;
+                    line-height: 1.5;
+                }
+                
+                .faq-preview {
+                    background-color: var(--gray-100);
+                    padding: 2rem;
+                    border-radius: var(--radius);
+                }
+                
+                .faq-preview h3 {
+                    color: var(--primary-color);
+                    margin-bottom: 1.5rem;
+                }
+                
+                .faq-item {
+                    margin-bottom: 1rem;
+                }
+                
+                .faq-question {
+                    width: 100%;
+                    text-align: left;
+                    padding: 1rem;
+                    background: white;
+                    border: 2px solid var(--gray-300);
+                    border-radius: var(--radius);
+                    font-weight: 500;
+                    color: var(--gray-800);
+                    cursor: pointer;
+                    transition: var(--transition);
+                }
+                
+                .faq-question:hover {
+                    border-color: var(--primary-color);
+                    color: var(--primary-color);
+                }
+                
+                .faq-answer {
+                    display: none;
+                    padding: 1rem;
+                    background-color: white;
+                    border: 1px solid var(--gray-200);
+                    border-top: none;
+                    border-radius: 0 0 var(--radius) var(--radius);
+                }
+                
+                .faq-answer p {
+                    margin: 0;
+                    color: var(--gray-700);
+                }
+                
+                .faq-preview .btn-outline {
+                    margin-top: 1rem;
+                }
+                
+                .map-section {
+                    padding: 5rem 0;
+                    background-color: var(--gray-100);
+                }
+                
+                .map-placeholder {
+                    height: 400px;
+                    background: linear-gradient(135deg, var(--gray-200), var(--gray-300));
+                    border-radius: var(--radius);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    margin-top: 2rem;
+                }
+                
+                .map-content {
+                    text-align: center;
+                    color: var(--gray-700);
+                }
+                
+                .map-content i {
+                    font-size: 3rem;
+                    color: var(--gray-500);
+                    margin-bottom: 1rem;
+                }
+                
+                .map-content h3 {
+                    color: var(--gray-800);
+                    margin-bottom: 0.5rem;
+                }
+                
+                .map-content p {
+                    margin-bottom: 1.5rem;
+                    max-width: 400px;
+                }
+                
+                /* Chat Widget */
+                .chat-widget {
+                    position: fixed;
+                    bottom: 30px;
+                    right: 30px;
+                    z-index: 1000;
+                }
+                
+                .chat-toggle {
+                    width: 60px;
+                    height: 60px;
+                    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+                    border: none;
+                    border-radius: 50%;
+                    color: white;
+                    font-size: 1.5rem;
+                    cursor: pointer;
+                    box-shadow: var(--shadow-lg);
+                    transition: var(--transition);
+                }
+                
+                .chat-toggle:hover {
+                    transform: scale(1.1);
+                }
+                
+                .chat-window {
+                    display: none;
+                    position: absolute;
+                    bottom: 70px;
+                    right: 0;
+                    width: 350px;
+                    background: white;
+                    border-radius: var(--radius);
+                    box-shadow: var(--shadow-lg);
+                    overflow: hidden;
+                }
+                
+                .chat-header {
+                    background: var(--primary-color);
+                    color: white;
+                    padding: 1rem;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                }
+                
+                .chat-header h4 {
+                    margin: 0;
+                    color: white;
+                }
+                
+                .chat-close {
+                    background: none;
+                    border: none;
+                    color: white;
+                    font-size: 1.5rem;
+                    cursor: pointer;
+                    padding: 0;
+                    width: 30px;
+                    height: 30px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 50%;
+                    transition: var(--transition);
+                }
+                
+                .chat-close:hover {
+                    background-color: rgba(255, 255, 255, 0.2);
+                }
+                
+                .chat-body {
+                    height: 300px;
+                    padding: 1rem;
+                    overflow-y: auto;
+                    background-color: var(--gray-100);
+                }
+                
+                .chat-message {
+                    margin-bottom: 1rem;
+                    max-width: 80%;
+                }
+                
+                .chat-message.bot {
+                    margin-right: auto;
+                }
+                
+                .chat-message.user {
+                    margin-left: auto;
+                }
+                
+                .chat-message p {
+                    padding: 10px 15px;
+                    border-radius: 20px;
+                    margin: 0;
+                }
+                
+                .chat-message.bot p {
+                    background-color: white;
+                    color: var(--gray-800);
+                    border: 1px solid var(--gray-300);
+                }
+                
+                .chat-message.user p {
+                    background-color: var(--primary-color);
+                    color: white;
+                }
+                
+                .chat-input {
+                    display: flex;
+                    padding: 1rem;
+                    background-color: white;
+                    border-top: 1px solid var(--gray-300);
+                }
+                
+                .chat-input input {
+                    flex: 1;
+                    padding: 10px 15px;
+                    border: 2px solid var(--gray-300);
+                    border-radius: 30px;
+                    font-size: 0.9rem;
+                }
+                
+                .chat-input input:focus {
+                    outline: none;
+                    border-color: var(--primary-color);
+                }
+                
+                .chat-send {
+                    background: none;
+                    border: none;
+                    color: var(--primary-color);
+                    font-size: 1.2rem;
+                    cursor: pointer;
+                    padding: 0 10px;
+                }
+                
+                @media (max-width: 992px) {
+                    .contact-grid {
+                        grid-template-columns: 1fr;
+                        gap: 3rem;
+                    }
+                    
+                    .chat-window {
+                        width: 300px;
+                    }
+                }
+                
+                @media (max-width: 576px) {
+                    .chat-widget {
+                        bottom: 20px;
+                        right: 20px;
+                    }
+                    
+                    .chat-toggle {
+                        width: 50px;
+                        height: 50px;
+                        font-size: 1.2rem;
+                    }
+                    
+                    .chat-window {
+                        width: calc(100vw - 40px);
+                        right: -10px;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>

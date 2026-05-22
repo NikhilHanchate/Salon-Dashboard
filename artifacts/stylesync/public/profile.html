@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | StyleSync</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-cut"></i>
+                <span>StyleSync</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="salons.html">Salons</a>
+                <a href="services.html">Services</a>
+                <a href="bookings.html">Bookings</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <!-- User profile dropdown will be inserted here by JavaScript -->
+                <a href="login.html" class="btn-outline">Login</a>
+                <a href="signup.html" class="btn-primary">Sign Up</a>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Home</a>
+        <a href="salons.html">Salons</a>
+        <a href="services.html">Services</a>
+        <a href="bookings.html">Bookings</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <div class="mobile-auth">
+            <a href="login.html" class="btn-outline">Login</a>
+            <a href="signup.html" class="btn-primary">Sign Up</a>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>My Profile</h1>
+            <p>Manage your account and preferences</p>
+        </div>
+    </section>
+
+    <!-- Profile Content -->
+    <section class="profile-content">
+        <div class="container">
+            <div class="profile-grid">
+                <!-- Profile Sidebar -->
+                <div class="profile-sidebar">
+                    <div class="profile-card" id="profileCard">
+                        <!-- Profile info will be loaded by JavaScript -->
+                    </div>
+                    
+                    <div class="profile-nav">
+                        <a href="#personal" class="profile-nav-item active" data-section="personal">
+                            <i class="fas fa-user"></i> Personal Info
+                        </a>
+                        <a href="#bookings" class="profile-nav-item" data-section="bookings">
+                            <i class="fas fa-calendar-check"></i> My Bookings
+                        </a>
+                        <a href="#security" class="profile-nav-item" data-section="security">
+                            <i class="fas fa-shield-alt"></i> Security
+                        </a>
+                        <a href="#preferences" class="profile-nav-item" data-section="preferences">
+                            <i class="fas fa-cog"></i> Preferences
+                        </a>
+                        <button class="profile-nav-item logout-btn" id="profileLogoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Profile Main Content -->
+                <div class="profile-main">
+                    <!-- Personal Info Section -->
+                    <div class="profile-section active" id="personalSection">
+                        <h2>Personal Information</h2>
+                        <form class="profile-form" id="personalForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="profileName">Full Name</label>
+                                    <input type="text" id="profileName" name="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profileEmail">Email Address</label>
+                                    <input type="email" id="profileEmail" name="email" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="profilePhone">Phone Number</label>
+                                    <input type="tel" id="profilePhone" name="phone" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profileBirthday">Date of Birth</label>
+                                    <input type="date" id="profileBirthday" name="birthday">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profileAddress">Address</label>
+                                <textarea id="profileAddress" name="address" rows="3"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="checkbox">
+                                    <input type="checkbox" name="newsletter" checked>
+                                    <span>Subscribe to newsletter for grooming tips and special offers</span>
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Bookings Section -->
+                    <div class="profile-section" id="bookingsSection">
+                        <h2>My Bookings</h2>
+                        <div class="bookings-list" id="profileBookingsList">
+                            <!-- Bookings will be loaded here -->
+                        </div>
+                        <div class="empty-state" id="profileEmptyBookings">
+                            <i class="fas fa-calendar"></i>
+                            <h3>No bookings yet</h3>
+                            <p>Book your first grooming appointment to get started</p>
+                            <a href="salons.html" class="btn-primary">Find Salons</a>
+                        </div>
+                    </div>
+
+                    <!-- Security Section -->
+                    <div class="profile-section" id="securitySection">
+                        <h2>Security Settings</h2>
+                        <form class="profile-form" id="securityForm">
+                            <div class="form-group">
+                                <label for="currentPassword">Current Password</label>
+                                <div class="password-input">
+                                    <input type="password" id="currentPassword" name="currentPassword" required>
+                                    <button type="button" class="password-toggle">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="newPassword">New Password</label>
+                                <div class="password-input">
+                                    <input type="password" id="newPassword" name="newPassword" required>
+                                    <button type="button" class="password-toggle">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="password-requirements">
+                                    <small>Password must contain at least:</small>
+                                    <ul>
+                                        <li>8 characters minimum</li>
+                                        <li>One uppercase letter (A-Z)</li>
+                                        <li>One special symbol (!@#$%^&*)</li>
+                                        <li>One number (0-9)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="confirmNewPassword">Confirm New Password</label>
+                                <div class="password-input">
+                                    <input type="password" id="confirmNewPassword" name="confirmNewPassword" required>
+                                    <button type="button" class="password-toggle">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-key"></i> Change Password
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Preferences Section -->
+                    <div class="profile-section" id="preferencesSection">
+                        <h2>Preferences</h2>
+                        <form class="profile-form" id="preferencesForm">
+                            <div class="form-group">
+                                <label>Notification Preferences</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox">
+                                        <input type="checkbox" name="emailNotifications" checked>
+                                        <span>Email notifications</span>
+                                    </label>
+                                    <label class="checkbox">
+                                        <input type="checkbox" name="smsNotifications" checked>
+                                        <span>SMS notifications</span>
+                                    </label>
+                                    <label class="checkbox">
+                                        <input type="checkbox" name="pushNotifications" checked>
+                                        <span>Push notifications</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="preferredSalon">Preferred Salon</label>
+                                <select id="preferredSalon" name="preferredSalon">
+                                    <option value="">None selected</option>
+                                    <option value="1">Lucky Unisex Salon</option>
+                                    <option value="2">Lucky Men's Parlour</option>
+                                    <option value="3">Modern Salon and Spa</option>
+                                    <option value="4">X-Centric Hair Studio</option>
+                                    <option value="5">Black Diamond Salon</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="preferredTime">Preferred Booking Time</label>
+                                <select id="preferredTime" name="preferredTime">
+                                    <option value="">No preference</option>
+                                    <option value="morning">Morning (9AM-12PM)</option>
+                                    <option value="afternoon">Afternoon (12PM-4PM)</option>
+                                    <option value="evening">Evening (4PM-8PM)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Grooming Preferences</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox">
+                                        <input type="checkbox" name="hairServices">
+                                        <span>Hair services</span>
+                                    </label>
+                                    <label class="checkbox">
+                                        <input type="checkbox" name="beardServices">
+                                        <span>Beard services</span>
+                                    </label>
+                                    <label class="checkbox">
+                                        <input type="checkbox" name="facialServices">
+                                        <span>Facial services</span>
+                                    </label>
+                                    <label class="checkbox">
+                                        <input type="checkbox" name="massageServices">
+                                        <span>Massage services</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i> Save Preferences
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-cut"></i>
+                        <span>StyleSync</span>
+                    </a>
+                    <p>Premium men's salon booking platform. Experience convenience, quality, and style.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="about.html">About Us</a>
+                    <a href="careers.html">Careers</a>
+                    <a href="press.html">Press</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="help.html">Help Center</a>
+                    <a href="contact.html">Contact Us</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </div>
+                <div class="footer-col">
+                    <h4>For Salons</h4>
+                    <a href="salon-signup.html">List Your Salon</a>
+                    <a href="salon-dashboard.html">Salon Dashboard</a>
+                    <a href="resources.html">Resources</a>
+                    <a href="partnerships.html">Partnerships</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 StyleSync. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="sitemap.html">Sitemap</a>
+                    <a href="cookies.html">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check if user is logged in
+            if (!auth.isLoggedIn()) {
+                alert('Please login to access your profile');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const user = auth.getUser();
+            
+            // Load profile data
+            loadProfileData(user);
+            
+            // Setup navigation
+            setupProfileNavigation();
+            
+            // Setup form submissions
+            setupProfileForms();
+            
+            // Setup logout button
+            const logoutBtn = document.getElementById('profileLogoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', () => {
+                    if (confirm('Are you sure you want to logout?')) {
+                        auth.logout();
+                        window.location.href = 'index.html';
+                    }
+                });
+            }
+            
+            // Add CSS for profile page
+            const style = document.createElement('style');
+            style.textContent = `
+                .page-header {
+                    padding: 4rem 0;
+                    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+                    color: white;
+                    text-align: center;
+                }
+                
+                .page-header h1 {
+                    color: white;
+                    margin-bottom: 1rem;
+                }
+                
+                .page-header p {
+                    color: rgba(255, 255, 255, 0.9);
+                    font-size: 1.2rem;
+                }
+                
+                .profile-content {
+                    padding: 3rem 0;
+                    background-color: var(--gray-100);
+                    min-height: calc(100vh - 400px);
+                }
+                
+                .profile-grid {
+                    display: grid;
+                    grid-template-columns: 300px 1fr;
+                    gap: 3rem;
+                }
+                
+                .profile-sidebar {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 2rem;
+                }
+                
+                .profile-card {
+                    background: white;
+                    padding: 2rem;
+                    border-radius: var(--radius);
+                    box-shadow: var(--shadow);
+                    text-align: center;
+                }
+                
+                .profile-avatar {
+                    width: 100px;
+                    height: 100px;
+                    border-radius: 50%;
+                    object-fit: cover;
+                    margin: 0 auto 1rem;
+                    border: 4px solid var(--gray-200);
+                }
+                
+                .profile-name {
+                    color: var(--primary-color);
+                    margin-bottom: 0.5rem;
+                }
+                
+                .profile-email {
+                    color: var(--gray-600);
+                    font-size: 0.9rem;
+                    margin-bottom: 1rem;
+                }
+                
+                .profile-meta {
+                    display: flex;
+                    justify-content: space-around;
+                    margin-top: 1.5rem;
+                    padding-top: 1.5rem;
+                    border-top: 1px solid var(--gray-200);
+                }
+                
+                .meta-item {
+                    text-align: center;
+                }
+                
+                .meta-value {
+                    display: block;
+                    font-weight: 600;
+                    color: var(--primary-color);
+                    font-size: 1.2rem;
+                }
+                
+                .meta-label {
+                    display: block;
+                    font-size: 0.8rem;
+                    color: var(--gray-600);
+                    margin-top: 0.25rem;
+                }
+                
+                .profile-nav {
+                    background: white;
+                    border-radius: var(--radius);
+                    box-shadow: var(--shadow);
+                    overflow: hidden;
+                }
+                
+                .profile-nav-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 1rem;
+                    padding: 1rem 1.5rem;
+                    color: var(--gray-700);
+                    text-decoration: none;
+                    border: none;
+                    background: none;
+                    width: 100%;
+                    text-align: left;
+                    cursor: pointer;
+                    transition: var(--transition);
+                    border-left: 3px solid transparent;
+                }
+                
+                .profile-nav-item:hover {
+                    background-color: var(--gray-100);
+                    color: var(--primary-color);
+                }
+                
+                .profile-nav-item.active {
+                    background-color: var(--gray-100);
+                    color: var(--primary-color);
+                    border-left-color: var(--primary-color);
+                }
+                
+                .profile-nav-item i {
+                    width: 20px;
+                    text-align: center;
+                }
+                
+                .logout-btn {
+                    color: var(--danger-color, #dc3545) !important;
+                    border-top: 1px solid var(--gray-200);
+                }
+                
+                .logout-btn:hover {
+                    background-color: rgba(220, 53, 69, 0.1) !important;
+                }
+                
+                .profile-main {
+                    background: white;
+                    border-radius: var(--radius);
+                    box-shadow: var(--shadow);
+                    padding: 2rem;
+                }
+                
+                .profile-section {
+                    display: none;
+                }
+                
+                .profile-section.active {
+                    display: block;
+                }
+                
+                .profile-section h2 {
+                    color: var(--primary-color);
+                    margin-bottom: 2rem;
+                    padding-bottom: 1rem;
+                    border-bottom: 2px solid var(--gray-200);
+                }
+                
+                .profile-form {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 1.5rem;
+                }
+                
+                .form-row {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 1rem;
+                }
+                
+                .form-group label {
+                    display: block;
+                    margin-bottom: 0.5rem;
+                    font-weight: 500;
+                    color: var(--gray-700);
+                }
+                
+                .form-group input,
+                .form-group select,
+                .form-group textarea {
+                    width: 100%;
+                    padding: 12px 15px;
+                    border: 2px solid var(--gray-300);
+                    border-radius: var(--radius);
+                    font-size: 1rem;
+                    transition: var(--transition);
+                }
+                
+                .form-group input:focus,
+                .form-group select:focus,
+                .form-group textarea:focus {
+                    outline: none;
+                    border-color: var(--primary-color);
+                    box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+                }
+                
+                .password-input {
+                    position: relative;
+                }
+                
+                .password-input input {
+                    padding-right: 50px;
+                }
+                
+                .password-toggle {
+                    position: absolute;
+                    right: 10px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    background: none;
+                    border: none;
+                    color: var(--gray-500);
+                    cursor: pointer;
+                    padding: 5px;
+                }
+                
+                .password-requirements {
+                    margin-top: 0.5rem;
+                    padding: 0.75rem;
+                    background-color: var(--gray-100);
+                    border-radius: var(--radius);
+                    border-left: 3px solid var(--accent-color);
+                }
+                
+                .password-requirements small {
+                    display: block;
+                    color: var(--gray-600);
+                    margin-bottom: 0.5rem;
+                    font-weight: 500;
+                }
+                
+                .password-requirements ul {
+                    list-style: none;
+                    padding: 0;
+                    margin: 0;
+                }
+                
+                .password-requirements li {
+                    color: var(--gray-600);
+                    font-size: 0.85rem;
+                    margin-bottom: 0.25rem;
+                    padding-left: 1.25rem;
+                    position: relative;
+                }
+                
+                .password-requirements li:before {
+                    content: '•';
+                    position: absolute;
+                    left: 0;
+                    color: var(--accent-color);
+                }
+                
+                .checkbox-group {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.75rem;
+                }
+                
+                .checkbox {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    cursor: pointer;
+                }
+                
+                .checkbox input {
+                    width: auto;
+                }
+                
+                .checkbox span {
+                    color: var(--gray-700);
+                    font-size: 0.9rem;
+                }
+                
+                .bookings-list {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 1rem;
+                }
+                
+                .booking-card {
+                    background-color: var(--gray-100);
+                    padding: 1.5rem;
+                    border-radius: var(--radius);
+                    border-left: 4px solid var(--primary-color);
+                }
+                
+                .booking-header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 1rem;
+                }
+                
+                .booking-service {
+                    font-weight: 600;
+                    color: var(--primary-color);
+                }
+                
+                .booking-status {
+                    padding: 4px 12px;
+                    border-radius: 20px;
+                    font-size: 0.8rem;
+                    font-weight: 500;
+                }
+                
+                .booking-status.confirmed {
+                    background-color: #d1fae5;
+                    color: #065f46;
+                }
+                
+                .booking-status.pending {
+                    background-color: #fef3c7;
+                    color: #92400e;
+                }
+                
+                .booking-status.cancelled {
+                    background-color: #fee2e2;
+                    color: #991b1b;
+                }
+                
+                .booking-details {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                    gap: 1rem;
+                    margin-bottom: 1rem;
+                }
+                
+                .booking-detail {
+                    display: flex;
+                    flex-direction: column;
+                }
+                
+                .detail-label {
+                    font-size: 0.8rem;
+                    color: var(--gray-600);
+                    margin-bottom: 0.25rem;
+                }
+                
+                .detail-value {
+                    font-weight: 500;
+                    color: var(--gray-800);
+                }
+                
+                .booking-actions {
+                    display: flex;
+                    gap: 0.5rem;
+                }
+                
+                .empty-state {
+                    text-align: center;
+                    padding: 3rem;
+                    color: var(--gray-600);
+                }
+                
+                .empty-state i {
+                    font-size: 3rem;
+                    color: var(--gray-400);
+                    margin-bottom: 1rem;
+                }
+                
+                .empty-state h3 {
+                    color: var(--gray-700);
+                    margin-bottom: 0.5rem;
+                }
+                
+                @media (max-width: 992px) {
+                    .profile-grid {
+                        grid-template-columns: 1fr;
+                    }
+                    
+                    .form-row {
+                        grid-template-columns: 1fr;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+        
+        function loadProfileData(user) {
+            // Update profile card
+            const profileCard = document.getElementById('profileCard');
+            if (profileCard) {
+                profileCard.innerHTML = `
+                    <img src="${user.avatar}" alt="${user.name}" class="profile-avatar">
+                    <h3 class="profile-name">${user.name}</h3>
+                    <p class="profile-email">${user.email}</p>
+                    <div class="profile-meta">
+                        <div class="meta-item">
+                            <span class="meta-value" id="bookingCount">0</span>
+                            <span class="meta-label">Bookings</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-value" id="memberSince">${new Date(user.createdAt).getFullYear()}</span>
+                            <span class="meta-label">Member Since</span>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Load form data
+            document.getElementById('profileName').value = user.name;
+            document.getElementById('profileEmail').value = user.email;
+            document.getElementById('profilePhone').value = user.phone || '';
+            
+            // Load mock bookings
+            loadMockBookings();
+        }
+        
+        function setupProfileNavigation() {
+            const navItems = document.querySelectorAll('.profile-nav-item');
+            const sections = document.querySelectorAll('.profile-section');
+            
+            navItems.forEach(item => {
+                if (item.tagName === 'A') {
+                    item.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        
+                        // Remove active class from all items
+                        navItems.forEach(navItem => navItem.classList.remove('active'));
+                        
+                        // Add active class to clicked item
+                        item.classList.add('active');
+                        
+                        // Hide all sections
+                        sections.forEach(section => section.classList.remove('active'));
+                        
+                        // Show corresponding section
+                        const sectionId = item.getAttribute('data-section') + 'Section';
+                        const targetSection = document.getElementById(sectionId);
+                        if (targetSection) {
+                            targetSection.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+        
+        function setupProfileForms() {
+            // Personal form
+            const personalForm = document.getElementById('personalForm');
+            if (personalForm) {
+                personalForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    // In a real app, this would update the user profile
+                    alert('Profile updated successfully!');
+                });
+            }
+            
+            // Security form
+            const securityForm = document.getElementById('securityForm');
+            if (securityForm) {
+                securityForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    const currentPassword = document.getElementById('currentPassword').value;
+                    const newPassword = document.getElementById('newPassword').value;
+                    const confirmNewPassword = document.getElementById('confirmNewPassword').value;
+                    
+                    if (newPassword !== confirmNewPassword) {
+                        alert('New passwords do not match');
+                        return;
+                    }
+                    
+                    if (newPassword.length < 8) {
+                        alert('Password must be at least 8 characters long');
+                        return;
+                    }
+                    
+                    const hasUpperCase = /[A-Z]/.test(newPassword);
+                    const hasSpecialChar = /[!@#$%^&*]/.test(newPassword);
+                    const hasNumber = /[0-9]/.test(newPassword);
+                    
+                    if (!hasUpperCase || !hasSpecialChar || !hasNumber) {
+                        alert('Password must contain at least one uppercase letter, one special symbol (!@#$%^&*), and one number.');
+                        return;
+                    }
+                    
+                    // In a real app, this would update the password
+                    alert('Password changed successfully!');
+                    securityForm.reset();
+                });
+            }
+            
+            // Preferences form
+            const preferencesForm = document.getElementById('preferencesForm');
+            if (preferencesForm) {
+                preferencesForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    alert('Preferences saved successfully!');
+                });
+            }
+            
+            // Setup password toggles
+            document.querySelectorAll('.password-toggle').forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const input = this.parentElement.querySelector('input');
+                    const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                    input.setAttribute('type', type);
+                    this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+                });
+            });
+        }
+        
+        function loadMockBookings() {
+            const bookingsList = document.getElementById('profileBookingsList');
+            const emptyState = document.getElementById('profileEmptyBookings');
+            const bookingCount = document.getElementById('bookingCount');
+            
+            // Mock bookings data
+            const mockBookings = [
+                {
+                    id: 1,
+                    service: 'Premium Haircut',
+                    salon: 'Lucky Unisex Salon',
+                    date: '2024-03-15',
+                    time: '10:00 AM',
+                    price: '₹350',
+                    status: 'confirmed',
+                    duration: '45 min'
+                },
+                {
+                    id: 2,
+                    service: 'Beard Trim & Shape',
+                    salon: 'Modern Salon and Spa',
+                    date: '2024-03-10',
+                    time: '2:30 PM',
+                    price: '₹250',
+                    status: 'completed',
+                    duration: '30 min'
+                },
+                {
+                    id: 3,
+                    service: 'Men\'s Facial',
+                    salon: 'Black Diamond Salon',
+                    date: '2024-03-20',
+                    time: '4:00 PM',
+                    price: '₹500',
+                    status: 'pending',
+                    duration: '60 min'
+                }
+            ];
+            
+            if (mockBookings.length > 0) {
+                emptyState.style.display = 'none';
+                bookingCount.textContent = mockBookings.length;
+                
+                mockBookings.forEach(booking => {
+                    const bookingCard = document.createElement('div');
+                    bookingCard.className = 'booking-card';
+                    
+                    const statusClass = booking.status === 'confirmed' ? 'confirmed' : 
+                                      booking.status === 'completed' ? 'confirmed' : 
+                                      booking.status === 'pending' ? 'pending' : 'cancelled';
+                    
+                    bookingCard.innerHTML = `
+                        <div class="booking-header">
+                            <div class="booking-service">${booking.service}</div>
+                            <span class="booking-status ${statusClass}">${booking.status.charAt(0).toUpperCase() + booking.status.slice(1)}</span>
+                        </div>
+                        <div class="booking-details">
+                            <div class="booking-detail">
+                                <span class="detail-label">Salon</span>
+                                <span class="detail-value">${booking.salon}</span>
+                            </div>
+                            <div class="booking-detail">
+                                <span class="detail-label">Date & Time</span>
+                                <span class="detail-value">${booking.date} at ${booking.time}</span>
+                            </div>
+                            <div class="booking-detail">
+                                <span class="detail-label">Duration</span>
+                                <span class="detail-value">${booking.duration}</span>
+                            </div>
+                            <div class="booking-detail">
+                                <span class="detail-label">Price</span>
+                                <span class="detail-value">${booking.price}</span>
+                            </div>
+                        </div>
+                        <div class="booking-actions">
+                            <button class="btn-outline btn-small" onclick="rescheduleBooking(${booking.id})">
+                                <i class="fas fa-calendar-alt"></i> Reschedule
+                            </button>
+                            <button class="btn-outline btn-small" onclick="cancelBooking(${booking.id})">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                        </div>
+                    `;
+                    
+                    bookingsList.appendChild(bookingCard);
+                });
+            } else {
+                emptyState.style.display = 'block';
+                bookingCount.textContent = '0';
+            }
+        }
+        
+        // Global functions for booking actions
+        window.rescheduleBooking = function(bookingId) {
+            alert(`In a real application, this would open a rescheduling interface for booking #${bookingId}`);
+        };
+        
+        window.cancelBooking = function(bookingId) {
+            if (confirm('Are you sure you want to cancel this booking?')) {
+                alert(`Booking #${bookingId} cancelled successfully`);
+                // In a real app, this would update the UI
+            }
+        };
+    </script>
+</body>
+</html>

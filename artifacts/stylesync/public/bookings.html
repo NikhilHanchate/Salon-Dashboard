@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | StyleSync</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-cut"></i>
+                <span>StyleSync</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="salons.html">Salons</a>
+                <a href="services.html">Services</a>
+                <a href="bookings.html" class="active">Bookings</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <a href="login.html" class="btn-outline">Login</a>
+                <a href="signup.html" class="btn-primary">Sign Up</a>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Home</a>
+        <a href="salons.html">Salons</a>
+        <a href="services.html">Services</a>
+        <a href="bookings.html" class="active">Bookings</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <div class="mobile-auth">
+            <a href="login.html" class="btn-outline">Login</a>
+            <a href="signup.html" class="btn-primary">Sign Up</a>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>My Bookings</h1>
+            <p>Manage your appointments and grooming schedule</p>
+        </div>
+    </section>
+
+    <!-- Booking History Header -->
+    <section class="booking-history-header">
+        <div class="container">
+            <div class="history-header-content">
+                <h2>Booking History</h2>
+                <p>All your appointments in one place</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bookings Content -->
+    <section class="bookings-content">
+        <div class="container">
+            <div class="bookings-container" id="bookingsContainer">
+                <!-- Bookings will be loaded here by JavaScript -->
+            </div>
+            
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState">
+                <i class="fas fa-calendar"></i>
+                <h3>No bookings yet</h3>
+                <p>Book your first grooming appointment to get started</p>
+                <a href="salons.html" class="btn-primary">Find Salons</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Booking -->
+    <section class="quick-booking">
+        <div class="container">
+            <h2>Need a Quick Appointment?</h2>
+            <p>Book your next grooming session in minutes</p>
+            <div class="quick-actions">
+                <a href="salons.html" class="btn-primary btn-large">
+                    <i class="fas fa-search"></i> Find Salons
+                </a>
+                <a href="services.html" class="btn-outline btn-large">
+                    <i class="fas fa-cut"></i> Browse Services
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-cut"></i>
+                        <span>StyleSync</span>
+                    </a>
+                    <p>Premium men's salon booking platform. Experience convenience, quality, and style.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="about.html">About Us</a>
+                    <a href="careers.html">Careers</a>
+                    <a href="press.html">Press</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="help.html">Help Center</a>
+                    <a href="contact.html">Contact Us</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </div>
+                <div class="footer-col">
+                    <h4>For Salons</h4>
+                    <a href="salon-signup.html">List Your Salon</a>
+                    <a href="salon-dashboard.html">Salon Dashboard</a>
+                    <a href="resources.html">Resources</a>
+                    <a href="partnerships.html">Partnerships</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 StyleSync. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="sitemap.html">Sitemap</a>
+                    <a href="cookies.html">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/bookings.js"></script>
+</body>
+</html>

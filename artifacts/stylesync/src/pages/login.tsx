@@ -175,7 +175,7 @@ export default function Login() {
   const handleLoginSuccess = (role: string) => {
     if (role === "admin") setLocation("/admin-dashboard");
     else if (role === "salon_owner") setLocation("/salon-dashboard");
-    else setLocation("/user-dashboard");
+    else window.location.href = "/index.html";
   };
 
   return (
@@ -218,7 +218,7 @@ export default function Login() {
                   </>
                 ) : (
                   <>
-                    <UserSignupForm onSuccess={() => setLocation("/user-dashboard")} />
+                    <UserSignupForm onSuccess={() => { window.location.href = "/index.html"; }} />
                     <div className="mt-5 text-center text-sm">
                       <span className="text-muted-foreground">Already have an account? </span>
                       <Button variant="link" className="p-0 h-auto" onClick={() => setUserMode("login")}>
